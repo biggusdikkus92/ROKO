@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="sv"><head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Lönebesked - ROKO Sp z o.o.</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            color: #333;
+            line-height: 1.4;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .bookmark-nav {
+            width: 810px;
+            margin: 0 auto 20px auto;
+            background: #fff;
+            padding: 15px;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .bookmark-nav select, .manager-panel select {
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid #aaa;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .bookmark-months {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .bookmark-btn {
+            padding: 5px 10px;
+            background: #e9e9e9;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.2s;
+        }
+        .bookmark-btn:hover {
+            background: #ddd;
+        }
+        .bookmark-btn.active {
+            background: #0066cc;
+            color: #fff;
+            border-color: #004d99;
+        }
+        .save-btn {
+            padding: 5px 12px;
+            background: #28a745;
+            border: 1px solid #1e7e34;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #fff;
+            margin-left: auto;
+            transition: all 0.2s;
+        }
+        .save-btn:hover {
+            background: #218838;
+        }
+        .reset-btn {
+            padding: 5px 12px;
+            background: #cc0000;
+            border: 1px solid #990000;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #fff;
+            transition: all 0.2s;
+        }
+        .reset-btn:hover {
+            background: #b30000;
+        }
+        .manager-panel {
+            width: 780px;
+            margin: 0 auto 10px auto;
+            background: #fff;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .add-btn {
+            padding: 5px 12px;
+            background: #0085a1;
+            border: 1px solid #00687e;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .add-btn:hover {
+            background: #00687e;
+        }
+        .remove-btn {
+            background: #ff3333;
+            color: white;
+            border: none;
+            padding: 2px 6px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .remove-btn:hover {
+            background: #cc0000;
+        }
+        .payroll-container {
+            width: 750px;
+            background: #fff;
+            padding: 30px;
+            margin: 0 auto;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header-table, .data-table, .summary-table, .footer-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        th, td {
+            padding: 4px 6px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        .border-bottom {
+            border-bottom: 1px solid #000;
+        }
+        .text-right {
+            text-align: right;
+        }
+        .bold {
+            font-weight: bold;
+        }
+        input[type="number"], input[type="text"], textarea, select.tax-select {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            padding: 2px;
+            border: 1px solid #aaa;
+            border-radius: 3px;
+            color: #333;
+        }
+        input[type="number"] {
+            width: 70px;
+            text-align: right;
+        }
+        input.header-input {
+            width: 130px;
+            font-weight: bold;
+        }
+        input.footer-input {
+            width: 95%;
+            font-size: 10px;
+            margin-bottom: 2px;
+        }
+        textarea.address-textarea {
+            width: 220px;
+            height: 75px;
+            font-weight: bold;
+            resize: none;
+            line-height: 1.4;
+        }
+        input.base-rate {
+            background-color: #fffae6;
+            font-weight: bold;
+            border: 1px solid #cca300;
+        }
+        .section-title {
+            font-weight: bold;
+            border-bottom: 1px solid #000;
+            padding-bottom: 2px;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+        select.tax-select {
+            font-weight: bold;
+            padding: 1px;
+        }
+        .no-print-col {
+            width: 4%;
+            text-align: center;
+        }
+        @media print {
+            body {
+                background-color: #fff;
+                margin: 0;
+            }
+            .bookmark-nav, .manager-panel, .no-print-col {
+                display: none !important;
+            }
+            .payroll-container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                width: 100%;
+            }
+            input, textarea, select {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                outline: none !important;
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                appearance: none;
+            }
+            input.base-rate {
+                background-color: transparent !important;
+            }
+            textarea.address-textarea {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bookmark-nav">
+    <select id="year-select">
+        <option value="2025">2025</option>
+        <option value="2026" selected="selected">2026</option>
+        <option value="2027">2027</option>
+    </select>
+    
+    <div class="bookmark-months">
+        <button class="bookmark-btn" onclick="changeMonth(1, this)">Jan</button>
+        <button class="bookmark-btn" onclick="changeMonth(2, this)">Feb</button>
+        <button class="bookmark-btn" onclick="changeMonth(3, this)">Mar</button>
+        <button class="bookmark-btn" onclick="changeMonth(4, this)">Apr</button>
+        <button class="bookmark-btn active" onclick="changeMonth(5, this)">May</button>
+        <button class="bookmark-btn" onclick="changeMonth(6, this)">Jun</button>
+        <button class="bookmark-btn" onclick="changeMonth(7, this)">Jul</button>
+        <button class="bookmark-btn" onclick="changeMonth(8, this)">Aug</button>
+        <button class="bookmark-btn" onclick="changeMonth(9, this)">Sep</button>
+        <button class="bookmark-btn" onclick="changeMonth(10, this)">Oct</button>
+        <button class="bookmark-btn" onclick="changeMonth(11, this)">Nov</button>
+        <button class="bookmark-btn" onclick="changeMonth(12, this)">Dec</button>
+    </div>
+
+    <button class="save-btn" onclick="saveToLocalStorage()">Zapisz zmiany</button>
+    <button class="reset-btn" onclick="resetForm()">Reset</button>
+</div>
+
+<div class="manager-panel">
+    <label class="bold">Välj löneart att lägga till:</label>
+    <select id="löneart-selector">
+        <option value="1106">1106 - Timlön</option>
+        <option value="1110">1110 - Helglön, timavlönad</option>
+        <option value="11743">11743 - ZUS ersättning</option>
+        <option value="1144">1144 - OB-ersättning 1, 20%</option>
+        <option value="1145">1145 - OB-ersättning 2, 40%</option>
+        <option value="1146">1146 - OB-ersättning 3, 70%</option>
+        <option value="1123">1123 - Övertid A, 30%</option>
+        <option value="1124">1124 - Övertid B, 50%</option>
+        <option value="1125">1125 - Övertid C, 70%</option>
+        <option value="1126">1126 - Övertid D, 100%</option>
+        <option value="4211">4211 - Arbetstidsförk. Utbetalning</option>
+        <option value="1190">1190 - Traktamente skattepliktigt</option>
+        <option value="1201">1201 - Traktamente helt</option>
+        <option value="2107">2107 - Bostadsförmån småhus</option>
+        <option value="21201">21201 - Fri eller subventionerad resa</option>
+        <option value="1305">1305 - Övriga (ZUS) nettoavdrag</option>
+        <option value="13051">13051 - Övrig nettoavdrag Resekostnader</option>
+    </select>
+    <button class="add-btn" onclick="addLöneartRow()">Lägg till löneart</button>
+</div>
+
+<div class="payroll-container">
+    <table class="header-table">
+        <tbody><tr>
+            <td style="width: 50%;">
+                <span class="bold" style="font-size: 14px;">ROKO Sp z o.o.</span><br><br>
+                <table style="font-size: 11px;">
+                    <tbody><tr>
+                        <td>Anställningsnummer:</td>
+                        <td><input type="text" id="anstallningsnummer-input" class="header-input" value="727"></td>
+                    </tr>
+                    <tr>
+                        <td>Löneperiod:</td>
+                        <td><input type="text" id="loneperiod-input" class="header-input" value="2026-05-01-2026-05-31"></td>
+                    </tr>
+                    <tr>
+                        <td>Avvikelser tom:</td>
+                        <td><input type="text" id="avvikelser-input" class="header-input" value="2026-05-31"></td>
+                    </tr>
+                    <tr><td colspan="2" style="padding-top:10px;"><span class="bold" style="font-size: 12px;">Kontantutbetalning</span></td></tr>
+                </tbody></table>
+            </td>
+            <td style="width: 50%; padding-left: 50px;">
+                <span class="bold" style="font-size: 14px;">Lönebesked</span><br><br>
+                <textarea id="address-input" class="address-textarea">Jaroslaw Fidut
+c/o KAM Redovisning AB
+BOX 47089
+10074 Stockholm
+Sverige</textarea>
+            </td>
+        </tr>
+    </tbody></table>
+
+    <table class="data-table">
+        <thead>
+            <tr class="border-bottom">
+                <th style="width: 8%;">Löneart</th>
+                <th style="width: 33%;">Benämning</th>
+                <th style="width: 8%;">Datum</th>
+                <th style="width: 14%; text-align: right;">Kvantitet</th>
+                <th style="width: 10%;">Enhet</th>
+                <th style="width: 11%; text-align: right;">A-pris</th>
+                <th style="width: 12%; text-align: right;">Belopp</th>
+                <th class="no-print-col"></th>
+            </tr>
+        </thead>
+        <tbody id="payroll-dynamic-rows"><tr>
+                <td>1106</td>
+                <td>Timlön</td>
+                <td></td>
+                <td class="text-right"><input type="number" data-id="1106" class="row-qty" value="139.00" step="0.01"></td>
+                <td>Timmar</td>
+                <td class="text-right"><input type="number" id="rate_base" class="base-rate" value="266.95" step="0.01"></td>
+                <td class="text-right"><span id="amt_val_1106" class="bold">37&nbsp;106,05</span></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('1106')">X</button></td>
+            </tr><tr>
+                <td>1145</td>
+                <td>OB-ersättning 2, 40%</td>
+                <td></td>
+                <td class="text-right"><input type="number" data-id="1145" class="row-qty" value="5.00" step="0.01"></td>
+                <td>Timmar</td>
+                <td class="text-right"><span id="rate_val_1145">106,78</span></td>
+                <td class="text-right"><span id="amt_val_1145" class="bold">533,90</span></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('1145')">X</button></td>
+            </tr><tr>
+                <td>1146</td>
+                <td>OB-ersättning 3, 70%</td>
+                <td></td>
+                <td class="text-right"><input type="number" data-id="1146" class="row-qty" value="79.50" step="0.01"></td>
+                <td>Timmar</td>
+                <td class="text-right"><span id="rate_val_1146">186,86</span></td>
+                <td class="text-right"><span id="amt_val_1146" class="bold">14&nbsp;855,77</span></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('1146')">X</button></td>
+            </tr><tr>
+                <td>1125</td>
+                <td>Övertid C, 70%</td>
+                <td></td>
+                <td class="text-right"><input type="number" data-id="1125" class="row-qty" value="1.00" step="0.01"></td>
+                <td>Timmar</td>
+                <td class="text-right"><span id="rate_val_1125">186,86</span></td>
+                <td class="text-right"><span id="amt_val_1125" class="bold">186,86</span></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('1125')">X</button></td>
+            </tr><tr>
+                <td>1126</td>
+                <td>Övertid D, 100%</td>
+                <td></td>
+                <td class="text-right"><input type="number" data-id="1126" class="row-qty" value="1.00" step="0.01"></td>
+                <td>Timmar</td>
+                <td class="text-right"><span id="rate_val_1126">266,95</span></td>
+                <td class="text-right"><span id="amt_val_1126" class="bold">266,95</span></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('1126')">X</button></td>
+            </tr><tr>
+                <td>4211</td>
+                <td>Arbetstidsförk. Utbetalning pengar</td>
+                <td></td>
+                <td class="text-right"><input type="number" data-id="4211" class="row-qty" value="3.00" step="0.01"></td>
+                <td>Timmar</td>
+                <td class="text-right"><span id="rate_val_4211">266,95</span></td>
+                <td class="text-right"><span id="amt_val_4211" class="bold">800,85</span></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('4211')">X</button></td>
+            </tr><tr>
+                <td>1190</td>
+                <td>Traktamente skattepliktigt</td>
+                <td></td>
+                <td class="text-right"><input type="number" data-id="1190" class="row-qty" value="3.00" step="0.01"></td>
+                <td>Styck</td>
+                <td class="text-right"><input type="number" data-id="1190" class="row-rate" value="450.00" step="0.01"></td>
+                <td class="text-right"><span id="amt_val_1190" class="bold">1&nbsp;350,00</span></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('1190')">X</button></td>
+            </tr><tr>
+                <td>1201</td>
+                <td>Traktamente helt</td>
+                <td></td>
+                <td class="text-right"><input type="number" data-id="1201" class="row-qty" value="12.00" step="0.01"></td>
+                <td>Styck</td>
+                <td class="text-right"><input type="number" data-id="1201" class="row-rate" value="292.50" step="0.01"></td>
+                <td class="text-right"><span id="amt_val_1201" class="bold">3&nbsp;510,00</span></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('1201')">X</button></td>
+            </tr><tr>
+                <td>2107</td>
+                <td>Bostadsförmån småhus</td>
+                <td></td>
+                <td class="text-right"></td>
+                <td></td>
+                <td class="text-right"><span id="rate_val_2107">0,00</span></td>
+                <td class="text-right"><input type="number" data-id="2107" class="row-amt-input" value="3500.00" step="0.01"></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('2107')">X</button></td>
+            </tr><tr>
+                <td>21201</td>
+                <td>Fri eller subventionerad resa</td>
+                <td></td>
+                <td class="text-right"></td>
+                <td></td>
+                <td class="text-right"><span id="rate_val_21201">0,00</span></td>
+                <td class="text-right"><input type="number" data-id="21201" class="row-amt-input" value="4620.23" step="0.01"></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('21201')">X</button></td>
+            </tr><tr>
+                <td>11743</td>
+                <td>ZUS ersättning</td>
+                <td></td>
+                <td class="text-right"><input type="number" data-id="11743" class="row-qty" value="33.00" step="0.01"></td>
+                <td>Timmar</td>
+                <td class="text-right"><span id="rate_val_11743">213,56</span></td>
+                <td class="text-right"><span id="amt_val_11743" class="bold">7&nbsp;047,48</span></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('11743')">X</button></td>
+            </tr><tr>
+                <td>1305</td>
+                <td>Övriga (ZUS) nettoavdrag</td>
+                <td></td>
+                <td class="text-right"></td>
+                <td></td>
+                <td class="text-right"><span id="rate_val_1305">0,00</span></td>
+                <td class="text-right"><input type="number" data-id="1305" class="row-amt-input" value="17429.21" step="0.01"></td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('1305')">X</button></td>
+            </tr></tbody>
+    </table>
+
+    <table class="summary-table">
+        <tbody><tr class="bold" style="font-size: 10px;">
+            <td>Bruttolön</td>
+            <td>Övriga avdrag</td>
+            <td>Ersättning</td>
+            <td>Skatt</td>
+            <td>Öresutjämning</td>
+            <td class="text-right" style="font-size: 13px;">Utbetalas (Netto)</td>
+        </tr>
+        <tr class="bold" style="font-size: 12px;">
+            <td id="summary_brutto">62&nbsp;147,86</td>
+            <td id="summary_avdrag">-17&nbsp;429,21</td>
+            <td id="summary_ersättning">3&nbsp;510,00</td>
+            <td><input type="number" id="input_skatt" value="0.00" step="1.00" readonly="" style="background-color: #f0f0f0;"></td>
+            <td id="summary_öre">0,35</td>
+            <td class="text-right" style="font-size: 15px; color: #0066cc;" id="summary_netto">24&nbsp;338,00</td>
+        </tr>
+        <tr>
+            <td colspan="5"></td>
+            <td class="text-right" style="font-size: 9px; padding-top: 5px;" id="utbetalningsdatum"></td>
+        </tr>
+    </tbody></table>
+
+    <div class="section-title">Totalt i år &amp; Specifikation</div>
+    <table class="footer-table">
+        <tbody><tr>
+            <td style="width: 33%;">
+                <div class="bold">Kvarvarande semesterdagar</div>
+                <table>
+                    <tbody><tr><td>Betalda:</td><td class="bold">0</td></tr>
+                    <tr><td>Obetalda:</td><td class="bold">0</td></tr>
+                    <tr><td>Sparade:</td><td class="bold">0</td></tr>
+                </tbody></table>
+            </td>
+            <td style="width: 33%;">
+                <div class="bold">Totalt i år</div>
+                <table>
+                    <tbody><tr><td>Bruttolön:</td><td class="bold" id="ytd_brutto">242&nbsp;770,87</td></tr>
+                    <tr><td>Förmån:</td><td class="bold" id="ytd_förmån">29&nbsp;260,36</td></tr>
+                    <tr><td>Skatt:</td><td class="bold" id="ytd_skatt">76&nbsp;349,00</td></tr>
+                </tbody></table>
+            </td>
+            <td style="width: 34%;">
+                <div class="bold">Skatt beräknad na</div>
+                <table>
+                    <tbody><tr><td>Bruttolön:</td><td class="bold" id="tax_brutto">62&nbsp;147,86</td></tr>
+                    <tr><td>Förmån:</td><td class="bold" id="tax_förmån">8&nbsp;120,23</td></tr>
+                    <tr><td>Tabell:</td><td class="bold">30</td></tr>
+                    <tr>
+                        <td>Engångsskatt %:</td>
+                        <td class="bold">
+                            <select id="engangsskatt_select" class="tax-select">
+                                <option value="0">0%</option>
+                                <option value="10">10%</option>
+                                <option value="21">21%</option>
+                                <option value="26" selected="">26%</option>
+                                <option value="34">34%</option>
+                                <option value="54">54%</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody></table>
+            </td>
+        </tr>
+    </tbody></table>
+
+    <table class="footer-table" style="margin-top: 25px; font-size: 10px; border-top: 1px solid #ddd; padding-top: 5px;">
+        <tbody><tr>
+            <td style="width: 40%;">
+                <span class="bold">Adress:</span> <input type="text" id="footer-address" class="footer-input" value="ROKO Sp z o.o., ul. Bialobrzeska 15/170, 02370 Warszawa"><br>
+                <span class="bold">Org.nr:</span> <input type="text" id="footer-orgnr" class="footer-input" value="502073-4116">
+            </td>
+            <td style="width: 35%;">
+                <span class="bold">Telefon:</span> <input type="text" id="footer-phone" class="footer-input" value="+46-764451360"><br>
+                <span class="bold">E-post:</span> <input type="text" id="footer-email" class="footer-input" value="nordic@roko-budownictwo.pl">
+            </td>
+            <td style="width: 25%;" class="text-right">
+                <input type="text" id="footer-title" class="footer-input text-right" style="font-weight: bold; width: 100%;" value="Preliminär arbetsgivaravgift">
+            </td>
+        </tr>
+    </tbody></table>
+</div>
+
+<script>
+    let currentMonthNum = 2;
+
+    const loneartRegistry = {
+        "1106": { name: "Timlön", unit: "Timmar", type: "base" },
+        "1110": { name: "Helglön, timavlönad", unit: "Timmar", type: "factor", factor: 1.0 },
+        "11743": { name: "ZUS ersättning", unit: "Timmar", type: "factor", factor: 0.8 },
+        "1144": { name: "OB-ersättning 1, 20%", unit: "Timmar", type: "factor", factor: 0.2 },
+        "1145": { name: "OB-ersättning 2, 40%", unit: "Timmar", type: "factor", factor: 0.4 },
+        "1146": { name: "OB-ersättning 3, 70%", unit: "Timmar", type: "factor", factor: 0.7 },
+        "1123": { name: "Övertid A, 30%", unit: "Timmar", type: "factor", factor: 0.3 },
+        "1124": { name: "Övertid B, 50%", unit: "Timmar", type: "factor", factor: 0.5 },
+        "1125": { name: "Övertid C, 70%", unit: "Timmar", type: "factor", factor: 0.7 },
+        "1126": { name: "Övertid D, 100%", unit: "Timmar", type: "factor", factor: 1.0 },
+        "4211": { name: "Arbetstidsförk. Utbetalning pengar", unit: "Timmar", type: "factor", factor: 1.0 },
+        "1190": { name: "Traktamente skattepliktigt", unit: "Styck", type: "manual_rate" },
+        "1201": { name: "Traktamente helt", unit: "Styck", type: "manual_rate", isErsattning: true },
+        "2107": { name: "Bostadsförmån småhus", unit: "", type: "amount_only", isForman: true },
+        "21201": { name: "Fri eller subventionerad resa", unit: "", type: "amount_only", isForman: true },
+        "1305": { name: "Övriga (ZUS) nettoavdrag", unit: "", type: "amount_only", isAvdrag: true },
+        "13051": { name: "Övrig nettoavdrag Resekostnader", unit: "Kronor", type: "amount_only", isAvdrag: true }
+    };
+
+    const defaultMonthlyData = {
+        1: { tax_pct: 26, rows: [
+            { id: "1106", qty: 82.66, rate: 239.50, amt: 0 },
+            { id: "2107", qty: 0, rate: 0, amt: 3500.00 },
+            { id: "21201", qty: 0, rate: 0, amt: 700.56 }
+        ]},
+        2: { tax_pct: 26, rows: [
+            { id: "1106", qty: 160.00, rate: 239.50, amt: 0 },
+            { id: "1110", qty: 0.00, rate: 0, amt: 0 },
+            { id: "11743", qty: 0.00, rate: 0, amt: 0 },
+            { id: "1144", qty: 0.00, rate: 0, amt: 0 },
+            { id: "1145", qty: 10.00, rate: 0, amt: 0 },
+            { id: "1146", qty: 45.00, rate: 0, amt: 0 },
+            { id: "1123", qty: 0.00, rate: 0, amt: 0 },
+            { id: "1124", qty: 0.00, rate: 0, amt: 0 },
+            { id: "1125", qty: 1.00, rate: 0, amt: 0 },
+            { id: "1126", qty: 1.00, rate: 0, amt: 0 },
+            { id: "4211", qty: 3.00, rate: 0, amt: 0 },
+            { id: "1190", qty: 4.00, rate: 435.00, amt: 0 },
+            { id: "1201", qty: 14.00, rate: 43.50, amt: 0 },
+            { id: "2107", qty: 0, rate: 0, amt: 3500.00 },
+            { id: "21201", qty: 0, rate: 0, amt: 1167.00 },
+            { id: "1305", qty: 0, rate: 0, amt: 9645.50 },
+            { id: "13051", qty: 0, rate: 0, amt: 1167.00 }
+        ]},
+        3: { tax_pct: 26, rows: [{ id: "1106", qty: 0, rate: 239.50, amt: 0 }] },
+        4: { tax_pct: 26, rows: [{ id: "1106", qty: 0, rate: 239.50, amt: 0 }] },
+        5: { tax_pct: 26, rows: [{ id: "1106", qty: 0, rate: 239.50, amt: 0 }] },
+        6: { tax_pct: 26, rows: [{ id: "1106", qty: 0, rate: 239.50, amt: 0 }] },
+        7: { tax_pct: 26, rows: [{ id: "1106", qty: 0, rate: 239.50, amt: 0 }] },
+        8: { tax_pct: 26, rows: [{ id: "1106", qty: 0, rate: 239.50, amt: 0 }] },
+        9: { tax_pct: 26, rows: [{ id: "1106", qty: 0, rate: 239.50, amt: 0 }] },
+        10: { tax_pct: 26, rows: [{ id: "1106", qty: 0, rate: 239.50, amt: 0 }] },
+        11: { tax_pct: 26, rows: [{ id: "1106", qty: 0, rate: 239.50, amt: 0 }] },
+        12: { tax_pct: 26, rows: [{ id: "1106", qty: 0, rate: 239.50, amt: 0 }] }
+    };
+
+    let monthlyData = JSON.parse(JSON.stringify(defaultMonthlyData));
+
+    function loadFromLocalStorage() {
+        const savedData = localStorage.getItem('payroll_monthlyData');
+        if (savedData) {
+            monthlyData = JSON.parse(savedData);
+        }
+        const savedHeader = localStorage.getItem('payroll_headerData');
+        if (savedHeader) {
+            const h = JSON.parse(savedHeader);
+            if(document.getElementById('year-select')) document.getElementById('year-select').value = h.year || "2026";
+            if(document.getElementById('anstallningsnummer-input')) document.getElementById('anstallningsnummer-input').value = h.anstallning || "";
+            if(document.getElementById('address-input')) document.getElementById('address-input').value = h.address || "";
+            if(document.getElementById('footer-address')) document.getElementById('footer-address').value = h.f_addr || "";
+            if(document.getElementById('footer-orgnr')) document.getElementById('footer-orgnr').value = h.f_org || "";
+            if(document.getElementById('footer-phone')) document.getElementById('footer-phone').value = h.f_phone || "";
+            if(document.getElementById('footer-email')) document.getElementById('footer-email').value = h.f_email || "";
+            if(document.getElementById('footer-title')) document.getElementById('footer-title').value = h.f_title || "";
+        }
+    }
+
+    function saveToLocalStorage() {
+        const headerData = {
+            year: document.getElementById('year-select').value,
+            anstallning: document.getElementById('anstallningsnummer-input').value,
+            address: document.getElementById('address-input').value,
+            f_addr: document.getElementById('footer-address').value,
+            f_org: document.getElementById('footer-orgnr').value,
+            f_phone: document.getElementById('footer-phone').value,
+            f_email: document.getElementById('footer-email').value,
+            f_title: document.getElementById('footer-title').value
+        };
+        
+        localStorage.setItem('payroll_monthlyData', JSON.stringify(monthlyData));
+        localStorage.setItem('payroll_headerData', JSON.stringify(headerData));
+
+        // Aktualizacja wartości wpisanych w pola input (aby utrwalić je w strukturze DOM przed eksportem)
+        document.getElementById('anstallningsnummer-input').setAttribute('value', headerData.anstallning);
+        document.getElementById('loneperiod-input').setAttribute('value', document.getElementById('loneperiod-input').value);
+        document.getElementById('avvikelser-input').setAttribute('value', document.getElementById('avvikelser-input').value);
+        document.getElementById('address-input').innerHTML = headerData.address;
+        
+        document.getElementById('footer-address').setAttribute('value', headerData.f_addr);
+        document.getElementById('footer-orgnr').setAttribute('value', headerData.f_org);
+        document.getElementById('footer-phone').setAttribute('value', headerData.f_phone);
+        document.getElementById('footer-email').setAttribute('value', headerData.f_email);
+        document.getElementById('footer-title').setAttribute('value', headerData.f_title);
+
+        const yearSelect = document.getElementById('year-select');
+        for (let option of yearSelect.options) {
+            if (option.value === headerData.year) option.setAttribute('selected', 'selected');
+            else option.removeAttribute('selected');
+        }
+
+        // Przygotowanie całego dokumentu HTML do pobrania jako plik
+        const currentHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([currentHtml], { type: "text/html;charset=utf-8" });
+        const link = document.createElement("a");
+        
+        link.download = `Lonebesked_${headerData.anstallning || 'export'}_${headerData.year}.html`;
+        link.href = URL.createObjectURL(blob);
+        link.click();
+        
+        URL.revokeObjectURL(link.href);
+        alert("Zmiany zostały zapisane, a zaktualizowany plik HTML pobrany pomyślnie!");
+    }
+
+    function formatSEK(val) {
+        return Math.abs(val).toLocaleString('sv-SE', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function addLöneartRow() {
+        let select = document.getElementById('löneart-selector');
+        let code = select.value;
+        let m = monthlyData[currentMonthNum];
+        if (m.rows.some(row => row.id === code)) {
+            alert("Denna löneart finns redan i den aktuella månaden!");
+            return;
+        }
+        m.rows.push({
+            id: code,
+            qty: 0,
+            rate: code === "1106" ? 239.50 : 0,
+            amt: 0
+        });
+        renderActiveRows();
+        calculatePayroll();
+    }
+
+    function removeRow(code) {
+        let m = monthlyData[currentMonthNum];
+        m.rows = m.rows.filter(row => row.id !== code);
+        renderActiveRows();
+        calculatePayroll();
+    }
+
+    function renderActiveRows() {
+        let container = document.getElementById('payroll-dynamic-rows');
+        container.innerHTML = "";
+        let m = monthlyData[currentMonthNum];
+
+        m.rows.forEach(row => {
+            let def = loneartRegistry[row.id];
+            if (!def) return;
+
+            let tr = document.createElement('tr');
+            let isBase = def.type === 'base';
+            let isFactor = def.type === 'factor';
+            let isManualRate = def.type === 'manual_rate';
+            let isAmtOnly = def.type === 'amount_only';
+
+            let qtyInput = isAmtOnly ? '' : `<input type="number" data-id="${row.id}" class="row-qty" value="${row.qty.toFixed(2)}" step="0.01">`;
+            let rateContent = '';
+
+            if (isBase) {
+                rateContent = `<input type="number" id="rate_base" class="base-rate" value="${row.rate.toFixed(2)}" step="0.01">`;
+            } else if (isFactor || isAmtOnly) {
+                rateContent = `<span id="rate_val_${row.id}">0,00</span>`;
+            } else if (isManualRate) {
+                rateContent = `<input type="number" data-id="${row.id}" class="row-rate" value="${row.rate.toFixed(2)}" step="0.01">`;
+            }
+
+            let amtContent = isAmtOnly 
+                ? `<input type="number" data-id="${row.id}" class="row-amt-input" value="${Math.abs(row.amt).toFixed(2)}" step="0.01">`
+                : `<span id="amt_val_${row.id}" class="bold">0,00</span>`;
+
+            tr.innerHTML = `
+                <td>${row.id}</td>
+                <td>${def.name}</td>
+                <td></td>
+                <td class="text-right">${qtyInput}</td>
+                <td>${def.unit}</td>
+                <td class="text-right">${rateContent}</td>
+                <td class="text-right">${amtContent}</td>
+                <td class="no-print-col"><button class="remove-btn" onclick="removeRow('${row.id}')">X</button></td>
+            `;
+            container.appendChild(tr);
+        });
+
+        document.querySelectorAll('.row-qty').forEach(el => el.addEventListener('input', syncDataAndCalculate));
+        document.querySelectorAll('.row-rate').forEach(el => el.addEventListener('input', syncDataAndCalculate));
+        document.querySelectorAll('.row-amt-input').forEach(el => el.addEventListener('input', syncDataAndCalculate));
+        let baseRateEl = document.getElementById('rate_base');
+        if (baseRateEl) baseRateEl.addEventListener('input', syncDataAndCalculate);
+    }
+
+    function syncDataAndCalculate() {
+        let m = monthlyData[currentMonthNum];
+        let baseRateEl = document.getElementById('rate_base');
+        let currentBaseRate = baseRateEl ? parseFloat(baseRateEl.value) || 0 : 0;
+
+        m.rows.forEach(row => {
+            let def = loneartRegistry[row.id];
+            if (row.id === "1106") row.rate = currentBaseRate;
+
+            let qtyEl = document.querySelector(`.row-qty[data-id="${row.id}"]`);
+            if (qtyEl) row.qty = parseFloat(qtyEl.value) || 0;
+
+            let rateEl = document.querySelector(`.row-rate[data-id="${row.id}"]`);
+            if (rateEl) row.rate = parseFloat(rateEl.value) || 0;
+
+            let amtEl = document.querySelector(`.row-amt-input[data-id="${row.id}"]`);
+            if (amtEl) {
+                let val = parseFloat(amtEl.value) || 0;
+                row.amt = (def.isForman || def.isAvdrag) ? val : val; 
+            }
+        });
+
+        calculatePayroll();
+    }
+
+    function changeMonth(monthNum, buttonElement) {
+        currentMonthNum = monthNum;
+        
+        document.querySelectorAll('.bookmark-btn').forEach(btn => btn.classList.remove('active'));
+        if(buttonElement) buttonElement.classList.add('active');
+
+        let year = document.getElementById('year-select').value;
+        let lastDay = new Date(year, monthNum, 0).getDate();
+        let padMonth = String(monthNum).padStart(2, '0');
+        
+        document.getElementById('loneperiod-input').value = `${year}-${padMonth}-01-${year}-${padMonth}-${lastDay}`;
+        document.getElementById('avvikelser-input').value = `${year}-${padMonth}-${lastDay}`;
+        document.getElementById('engangsskatt_select').value = monthlyData[monthNum].tax_pct;
+
+        renderActiveRows();
+        calculatePayroll();
+    }
+
+    function resetForm() {
+        if(confirm("Vill du återställa alla ändringar till standardvärden?")) {
+            localStorage.removeItem('payroll_monthlyData');
+            localStorage.removeItem('payroll_headerData');
+            monthlyData = JSON.parse(JSON.stringify(defaultMonthlyData));
+            location.reload();
+        }
+    }
+
+    function calculatePayroll() {
+        let m = monthlyData[currentMonthNum];
+        let baseRow = m.rows.find(r => r.id === "1106");
+        let baseRate = baseRow ? baseRow.rate : 0;
+
+        let bruttolön = 0;
+        let övrigaAvdrag = 0;
+        let ersättning = 0;
+        let förmånTotal = 0;
+
+        m.rows.forEach(row => {
+            let def = loneartRegistry[row.id];
+            if (!def) return;
+
+            if (def.type === 'factor') {
+                row.rate = baseRate * def.factor;
+                let rateSpan = document.getElementById(`rate_val_${row.id}`);
+                if (rateSpan) rateSpan.innerText = row.rate.toLocaleString('sv-SE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            }
+
+            if (def.type !== 'amount_only') {
+                row.amt = row.qty * row.rate;
+                let amtSpan = document.getElementById(`amt_val_${row.id}`);
+                if (amtSpan) amtSpan.innerText = formatSEK(row.amt);
+            }
+
+            if (def.isForman) {
+                förmånTotal += Math.abs(row.amt);
+            } else if (def.isAvdrag) {
+                övrigaAvdrag -= Math.abs(row.amt); 
+            } else if (def.isErsattning) {
+                ersättning += Math.abs(row.amt);
+            } else {
+                bruttolön += row.amt;
+            }
+        });
+
+        document.getElementById('tax_brutto').innerText = formatSEK(bruttolön);
+        document.getElementById('tax_förmån').innerText = formatSEK(förmånTotal);
+
+        let selectedTaxPct = parseInt(document.getElementById('engangsskatt_select').value) || 0;
+        m.tax_pct = selectedTaxPct; 
+        
+        let skattBase = bruttolön + förmånTotal;
+        let skatt = Math.round((skattBase * (selectedTaxPct / 100))) * -1;
+        document.getElementById('input_skatt').value = skatt.toFixed(2);
+
+        let totalNettoExact = bruttolön + övrigaAvdrag + ersättning + skatt;
+        let totalNettoRounded = Math.round(totalNettoExact);
+        let öresutjämning = totalNettoRounded - totalNettoExact;
+
+        document.getElementById('summary_brutto').innerText = formatSEK(bruttolön);
+        document.getElementById('summary_avdrag').innerText = (övrigaAvdrag >= 0 ? "" : "-") + formatSEK(övrigaAvdrag);
+        document.getElementById('summary_ersättning').innerText = formatSEK(ersättning);
+        document.getElementById('summary_öre').innerText = öresutjämning.toFixed(2).replace('.', ',');
+        document.getElementById('summary_netto').innerText = totalNettoRounded.toLocaleString('sv-SE') + ",00";
+
+        let ytdBrutto = 0;
+        let ytdForman = 0;
+        let ytdSkatt = 0;
+
+        for (let i = 1; i <= currentMonthNum; i++) {
+            let month = monthlyData[i];
+            let m_baseRow = month.rows.find(r => r.id === "1106");
+            let m_baseRate = m_baseRow ? m_baseRow.rate : 0;
+            
+            let m_brutto = 0;
+            let m_forman = 0;
+
+            month.rows.forEach(r => {
+                let d = loneartRegistry[r.id];
+                if (!d) return;
+
+                let calculatedAmt = r.amt;
+                if (d.type === 'factor') {
+                    calculatedAmt = r.qty * (m_baseRate * d.factor);
+                } else if (d.type === 'base' || d.type === 'manual_rate') {
+                    calculatedAmt = r.qty * r.rate;
+                }
+
+                if (d.isForman) m_forman += Math.abs(calculatedAmt);
+                else if (!d.isAvdrag && !d.isErsattning) m_brutto += calculatedAmt;
+            });
+
+            ytdBrutto += m_brutto;
+            ytdForman += m_forman;
+            ytdSkatt += Math.round((m_brutto + m_forman) * (month.tax_pct / 100));
+        }
+
+        document.getElementById('ytd_brutto').innerText = formatSEK(ytdBrutto);
+        document.getElementById('ytd_förmån').innerText = formatSEK(ytdForman);
+        document.getElementById('ytd_skatt').innerText = formatSEK(ytdSkatt);
+    }
+
+    document.getElementById('year-select').addEventListener('change', function() {
+        changeMonth(currentMonthNum, document.querySelector('.bookmark-btn.active'));
+    });
+    document.getElementById('engangsskatt_select').addEventListener('change', calculatePayroll);
+
+    // Inicjalizacja programu z ładowaniem danych
+    loadFromLocalStorage();
+    changeMonth(2, document.querySelectorAll('.bookmark-btn')[1]);
+</script>
+
+
+</body></html>
